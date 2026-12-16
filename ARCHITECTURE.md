@@ -143,7 +143,9 @@ kern/
 - 前端（已验证）：`tsc` 类型检查 + `vite build` 通过；Puppeteer + 本机 Edge 冒烟测试通过：空文档启动、语言矩阵用真实文件打开验证（md/csv/sql/json/ts/yml/html/css/kql/nrql）、键盘输入、Ctrl+D、Ctrl+F2、去重、Ctrl+F 面板、右键菜单、命令面板、Markdown 预览、Ctrl+K 和弦、字号快捷键、主题切换，零页面报错。
 - Rust（已验证）：`cargo test -p kern-core` 6/6；`cargo build -p kern-desktop` 通过；桌面 exe 可启动并加载 WebView2。
 - 基准（release，20 万行 / 11MB 文本）：`replace_all` 200,000 处 ≈ 50ms；`dedupe_lines` ≈ 156ms；`line_col` 44µs。
-- M4 产物：`target/release/kern-desktop.exe`（10.42MB，已验证可运行）；`target/release/bundle/msi/Kern_0.1.0_x64_en-US.msi`（4.16MB，机器级安装，需管理员）；`target/release/bundle/nsis/Kern_0.1.0_x64-setup.exe`（3.04MB，`installMode: currentUser`，装到 `$LOCALAPPDATA\Kern`，无需管理员）。三者均已上传 GitHub Release v0.1.0。MSI 打包所需 WiX 因 GitHub 不可达，从 ghfast.top 镜像获取并通过官方 SHA256 校验后放入 `%LOCALAPPDATA%\tauri\WixTools-3.14.1`。
+- M4 产物（自签名，证书 CN=Kern，thumbprint 46BF1C4F…）：`target/release/kern-desktop.exe`（10.4MB）；`target/release/bundle/msi/Kern_0.1.0_x64_en-US.msi`（4.16MB，机器级安装，需管理员）；`target/release/bundle/nsis/Kern_0.1.0_x64-setup.exe`（3.07MB，`installMode: currentUser`，装到 `$LOCALAPPDATA\Kern`，无需管理员）。三者与 `kern.cer` 均已上传 GitHub Release v0.1.0。SHA256：exe `4127D8…`、setup `279DF7…`、msi `73BBB1…`。
+- 自签名签名：证书、PFX 与签名配置放在 `.signing/`（已 gitignore）。目标机器需先把 `kern.cer` 装进「受信任的根证书颁发机构」，否则仍显示未知发布者；自签名对 SmartScreen 公网声誉无效，正式分发需要真实代码签名证书。
+- MSI 打包所需 WiX 因 GitHub 不可达，从 ghfast.top 镜像获取并通过官方 SHA256 校验后放入 `%LOCALAPPDATA%\tauri\WixTools-3.14.1`。
 - 浏览器与 Tauri 的差异：Ctrl+N/Ctrl+W 等浏览器保留键只在 Tauri 里生效。
 - 已知：前端单包约 687KB（gzip 237KB），桌面应用可接受；大文件模式阈值 2MB。
 
