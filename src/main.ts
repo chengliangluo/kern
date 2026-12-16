@@ -4,7 +4,6 @@ import { openSearchPanel, gotoLine, getSearchQuery, selectSelectionMatches } fro
 import { createEditorState, languageCompartment } from './editor/setup';
 import { langFromName } from './editor/languages';
 import { dedupeLines } from './editor/commands';
-import { SAMPLES } from './samples';
 import { renderTabs, type Doc } from './ui/tabs';
 import { updateStatusbar } from './ui/statusbar';
 import { initShortcuts } from './ui/shortcuts';
@@ -449,7 +448,7 @@ initFontSize();
 const shortcuts = initShortcuts();
 const palette = initPalette(paletteCommands);
 
-docs = SAMPLES.map((sample) => makeDoc(sample.name, sample.content));
+docs = [makeDoc('未命名.txt', '')];
 activeId = docs[0]?.id ?? '';
 const firstDoc = activeDoc();
 const editor = new EditorView({ state: firstDoc.state, parent: editorHost });
