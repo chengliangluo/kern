@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kern</title>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('kern-theme') || 'dark'; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="stage">
+    <main class="window" id="window">
+      <header class="titlebar">
+        <div class="titlebar-left">
+          <span class="wordmark">Kern<span class="wm-caret" aria-hidden="true"></span></span>
+        </div>
+        <div class="titlebar-center" id="docTitle">开始.md</div>
+        <div class="titlebar-right" id="captionBar">
+          <button class="caption" id="capMin" aria-label="最小化" title="最小化">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5h6" stroke="currentColor" stroke-width="1" /></svg>
+          </button>
+          <button class="caption" id="capMax" aria-label="最大化" title="最大化">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="2.5" y="2.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1" /></svg>
+          </button>
+          <button class="caption caption-close" id="capClose" aria-label="关闭" title="关闭">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.1" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="tabbar">
+        <div class="tabs" id="tabs" role="tablist" aria-label="打开的文稿"></div>
+        <div class="tabbar-actions">
+          <button class="icon-btn" id="openBtn" aria-label="打开文件" title="打开文件 (Ctrl+O)">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5V13h12V5.5H7.5L6 3.5H2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+          </button>
+          <button class="icon-btn" id="saveBtn" aria-label="保存文件" title="保存 (Ctrl+S)">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h8l3 3v9H3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /><path d="M5 2v4h5V2M5 14v-5h6v5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+          </button>
+          <button class="icon-btn" id="dedupeBtn" aria-label="去重行" title="去重行 (Alt+Shift+D)">
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" /><rect x="6.5" y="6.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+          </button>
+          <button class="icon-btn" id="previewBtn" aria-label="Markdown 预览" title="Markdown 预览 (Ctrl+Shift+V)" hidden>
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+          </button>
+          <button class="icon-btn chip" id="themeToggle" aria-label="切换深色 / 浅色主题" title="切换主题 (Ctrl+K Ctrl+T)">
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.2" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M13 3l-1.4 1.4M4.4 11.6L3 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg>
+          </button>
+          <button class="btn-palette" id="paletteBtn" title="命令面板 (Ctrl+Shift+P)">命令</button>
+        </div>
+      </div>
+
+      <section class="editor-shell" id="editorShell">
+        <div class="editor-host" id="editor"></div>
+        <aside class="preview-pane" id="previewPane" aria-label="Markdown 预览">
+          <header class="preview-head">
+            <span class="preview-title">预览</span>
+            <span class="preview-sub">Markdown</span>
+            <button class="icon-btn" id="previewClose" aria-label="关闭预览" title="关闭预览 (Ctrl+Shift+V)">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg>
+            </button>
+          </header>
+          <div class="preview-body markdown-body" id="previewBody"></div>
+        </aside>
+      </section>
+
+      <footer class="statusbar">
+        <div class="status-left">
+          <span id="stPos">行 1，列 1</span>
+          <span class="status-item" id="stSel">选中 0</span>
+          <span class="status-item" id="stCount">0 字符 · 1 行</span>
+          <span class="status-item status-mode" id="stMode" hidden>大文件模式</span>
+        </div>
+        <div class="status-right">
+          <span class="status-item" id="stLang">Markdown</span>
+          <span class="status-item" id="stEncoding">UTF-8</span>
+          <span class="status-item" id="stEol">LF</span>
+          <button class="status-btn" id="stShortcuts" aria-label="快捷键一览" title="快捷键一览 (Ctrl+K Ctrl+S)">?</button>
+        </div>
+      </footer>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="overlay" id="paletteOverlay" hidden>
+        <div class="palette" role="dialog" aria-modal="true" aria-label="命令面板">
+          <div class="palette-input-row">
+            <span class="palette-search" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg>
+            </span>
+            <input id="paletteInput" placeholder="输入命令…" autocomplete="off" spellcheck="false" aria-label="命令搜索" />
+            <kbd>Esc</kbd>
+          </div>
+          <div class="palette-list" id="paletteList" role="listbox" aria-label="命令列表"></div>
+          <div class="palette-foot">
+            <span>↑↓ 选择</span>
+            <span>↵ 执行</span>
+            <span>命令</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="shortcutsOverlay" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-label="快捷键一览">
+          <header class="sheet-head">
+            <h2>快捷键</h2>
+            <button class="icon-btn" id="shortcutsClose" aria-label="关闭快捷键一览">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg>
+            </button>
+          </header>
+          <p class="sheet-note">与 VSCode 默认键位一致（Windows）。Kern 自有命令单独标注。</p>
+          <div class="sheet-grid">
+            <div class="shortcut-row"><span>命令面板</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></span></div>
+            <div class="shortcut-row"><span>快捷键一览</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>K</kbd><kbd>Ctrl</kbd><kbd>S</kbd></span></div>
+            <div class="shortcut-row"><span>切换主题</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>K</kbd><kbd>Ctrl</kbd><kbd>T</kbd></span></div>
+            <div class="shortcut-row"><span>查找</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>F</kbd></span></div>
+            <div class="shortcut-row"><span>替换</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>H</kbd></span></div>
+            <div class="shortcut-row"><span>下一个 / 上一个匹配</span><span class="shortcut-keys"><kbd>F3</kbd><kbd>Shift</kbd><kbd>F3</kbd></span></div>
+            <div class="shortcut-row"><span>选中下一个相同文本</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>D</kbd></span></div>
+            <div class="shortcut-row"><span>选中全部相同文本</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd></span></div>
+            <div class="shortcut-row"><span>跳转行</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>G</kbd></span></div>
+            <div class="shortcut-row"><span>多光标</span><span class="shortcut-keys"><kbd>Alt</kbd><kbd>点击</kbd></span></div>
+            <div class="shortcut-row"><span>Markdown 预览</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>V</kbd></span></div>
+            <div class="shortcut-row"><span>切换注释</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>/</kbd></span></div>
+            <div class="shortcut-row"><span>缩进 / 反缩进</span><span class="shortcut-keys"><kbd>Tab</kbd><kbd>Shift</kbd><kbd>Tab</kbd></span></div>
+            <div class="shortcut-row"><span>移动行</span><span class="shortcut-keys"><kbd>Alt</kbd><kbd>↑</kbd><kbd>↓</kbd></span></div>
+            <div class="shortcut-row"><span>复制行</span><span class="shortcut-keys"><kbd>Shift</kbd><kbd>Alt</kbd><kbd>↓</kbd></span></div>
+            <div class="shortcut-row"><span>删除行</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>K</kbd></span></div>
+            <div class="shortcut-row"><span>下方插入行</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Enter</kbd></span></div>
+            <div class="shortcut-row"><span>撤销 / 重做</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>Z</kbd><kbd>Ctrl</kbd><kbd>Y</kbd></span></div>
+            <div class="shortcut-row"><span>增大 / 减小字号</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>=</kbd><kbd>Ctrl</kbd><kbd>-</kbd></span></div>
+            <div class="shortcut-row"><span>重置字号</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>0</kbd></span></div>
+            <div class="shortcut-row"><span>保存</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>S</kbd></span></div>
+            <div class="shortcut-row"><span>打开文件</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>O</kbd></span></div>
+            <div class="shortcut-row"><span>关闭标签</span><span class="shortcut-keys"><kbd>Ctrl</kbd><kbd>W</kbd></span></div>
+            <div class="shortcut-row kern-only"><span>去重行 <em>Kern 自有</em></span><span class="shortcut-keys"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>D</kbd></span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

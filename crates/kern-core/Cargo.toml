@@ -1,0 +1,9 @@
+[package]
+name = "kern-core"
+version = "0.1.0"
+edition = "2021"
+description = "Kern 文本引擎：rope 文本模型与批量文本操作"
+license = "MIT"
+
+[dependencies]
+ropey = "1.6"
