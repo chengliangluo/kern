@@ -8,11 +8,11 @@ export const kernTheme = EditorView.theme({
     height: '100%',
     backgroundColor: 'transparent',
     color: 'var(--code-text)',
-    fontSize: 'var(--editor-font-size, 13px)'
+    fontSize: 'var(--editor-font-size, 14px)'
   },
   '.cm-scroller': {
     fontFamily: 'var(--mono)',
-    lineHeight: 'var(--editor-line-height, 22px)',
+    lineHeight: 'var(--editor-line-height, 24px)',
     overflow: 'auto'
   },
   '.cm-content': {
@@ -24,8 +24,8 @@ export const kernTheme = EditorView.theme({
     backgroundColor: 'transparent',
     border: 'none',
     color: 'var(--text-3)',
-    fontSize: 'calc(var(--editor-font-size, 13px) - 1px)',
-    lineHeight: 'var(--editor-line-height, 22px)',
+    fontSize: 'calc(var(--editor-font-size, 14px) - 1px)',
+    lineHeight: 'var(--editor-line-height, 24px)',
     paddingLeft: '8px'
   },
   '.cm-lineNumbers .cm-gutterElement': {

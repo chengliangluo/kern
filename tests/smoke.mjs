@@ -74,10 +74,12 @@ try {
   assert.equal(initialTabs.length, 1, `应只有 1 个初始标签，实际 ${initialTabs.length}`);
   assert.match(initialTabs[0], /未命名\.txt/);
   assert.equal(await page.$eval('#stLang', (el) => el.textContent), '纯文本');
+  assert.equal(await page.evaluate(() => document.getElementById('emptyHint').hidden), false, '空文档应显示引导提示');
 
   // 2. 输入 + Ctrl+D + Ctrl+F2
   await page.click('.cm-content');
   await page.keyboard.type('alpha beta alpha gamma alpha');
+  assert.equal(await page.evaluate(() => document.getElementById('emptyHint').hidden), true, '输入后引导提示应隐藏');
   await page.evaluate(() => {
     const view = window.__kern.getView();
     const text = view.state.doc.toString();
@@ -190,7 +192,7 @@ try {
   const fontReset = await page.evaluate(() =>
     getComputedStyle(document.documentElement).getPropertyValue('--editor-font-size').trim()
   );
-  assert.equal(fontReset, '13px', 'Ctrl+0 应重置字号');
+  assert.equal(fontReset, '14px', 'Ctrl+0 应重置字号');
 
   // 10. 主题切换
   const themeBefore = await page.evaluate(() => document.documentElement.dataset.theme);

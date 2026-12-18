@@ -18,6 +18,7 @@ import { setAppActions } from './actions';
 
 const LARGE_FILE_CHARS = 2_000_000;
 const FONT_KEY = 'kern-font-size';
+const DEFAULT_FONT_SIZE = 14;
 
 let view: EditorView | null = null;
 let docs: Doc[] = [];
@@ -97,6 +98,8 @@ function updateStatusbarForActive(): void {
     encoding: doc.encoding,
     large: doc.large
   });
+  const emptyHint = document.getElementById('emptyHint');
+  if (emptyHint) emptyHint.hidden = view.state.doc.length > 0;
 }
 
 function syncPreviewButton(): void {
@@ -406,7 +409,7 @@ function applyFontSize(size: number): void {
 }
 
 function initFontSize(): void {
-  let size = 13;
+  let size = DEFAULT_FONT_SIZE;
   try {
     const stored = Number(localStorage.getItem(FONT_KEY));
     if (Number.isFinite(stored) && stored >= 11) size = stored;
@@ -438,7 +441,7 @@ function paletteCommands(): PaletteCommand[] {
     { id: 'shortcuts', group: '视图', label: '快捷键一览', hint: 'Ctrl+K+Ctrl+S', run: () => shortcuts.open() },
     { id: 'font-up', group: '视图', label: '增大编辑器字号', hint: 'Ctrl+=', run: () => applyFontSize(currentFontSize() + 1) },
     { id: 'font-down', group: '视图', label: '减小编辑器字号', hint: 'Ctrl+-', run: () => applyFontSize(currentFontSize() - 1) },
-    { id: 'font-reset', group: '视图', label: '重置编辑器字号', hint: 'Ctrl+0', run: () => applyFontSize(13) }
+    { id: 'font-reset', group: '视图', label: '重置编辑器字号', hint: 'Ctrl+0', run: () => applyFontSize(DEFAULT_FONT_SIZE) }
   ];
 }
 
@@ -573,7 +576,7 @@ document.addEventListener('keydown', (event) => {
     applyFontSize(currentFontSize() - 1);
   } else if (event.key === '0') {
     event.preventDefault();
-    applyFontSize(13);
+    applyFontSize(DEFAULT_FONT_SIZE);
   }
 });
 
